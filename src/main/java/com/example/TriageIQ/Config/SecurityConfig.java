@@ -96,6 +96,13 @@ public class SecurityConfig {
                         .authenticationEntryPoint(jsonAuthEntryPoint())
                 )
                 .authorizeHttpRequests(auth -> auth
+
+                        // Public health endpoint for Render
+                        .requestMatchers(
+                                "/actuator/health",
+                                "/actuator/health/**"
+                        ).permitAll()
+
                         .requestMatchers(
                                 "/api/auth/customer/register",
                                 "/api/auth/customer/login",
@@ -104,6 +111,7 @@ public class SecurityConfig {
                                 "/api/auth/admin/bootstrap",
                                 "/api/auth/verify-email"
                         ).permitAll()
+
                         .requestMatchers("/api/auth/**").authenticated()
                         .requestMatchers("/oauth2/**", "/login/**").permitAll()
                         .requestMatchers("/ws/**").permitAll()
