@@ -1,0 +1,63 @@
+
+HELP.md
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+*.pem
+*.key
+
+# Database and generated data
+mysql_data/
+mysql/
+data/
+
+# Java / Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Frontend
+/frontend/node_modules/
+/frontend/dist/
+/dist/
+
+# Build files
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+.log
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+.git-alisha-backup/
