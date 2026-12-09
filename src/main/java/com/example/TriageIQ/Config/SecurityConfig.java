@@ -98,11 +98,14 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
 
                         // Public health endpoint for Render
+                        // Public admin bootstrap availability check
                         .requestMatchers(
                                 "/actuator/health",
-                                "/actuator/health/**"
+                                "/actuator/health/**",
+                                "/api/auth/admin/bootstrap/available"
                         ).permitAll()
 
+                        // Public authentication endpoints
                         .requestMatchers(
                                 "/api/auth/customer/register",
                                 "/api/auth/customer/login",
@@ -112,11 +115,20 @@ public class SecurityConfig {
                                 "/api/auth/verify-email"
                         ).permitAll()
 
+                        // All other authentication endpoints require authentication
                         .requestMatchers("/api/auth/**").authenticated()
+
+                        // OAuth2 endpoints
                         .requestMatchers("/oauth2/**", "/login/**").permitAll()
+
+                        // WebSocket endpoint
                         .requestMatchers("/ws/**").permitAll()
+
+                        // Role-based authorization
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/agent/**").hasAnyRole("AGENT", "ADMIN")
+
+                        // All remaining endpoints require authentication
                         .anyRequest().authenticated()
                 );
 
